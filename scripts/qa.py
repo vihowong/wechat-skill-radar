@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """发布前自检：排版一致性、图片比例与体积、段落长度、必备模块、禁用元素、标题候选、
-AI 腔、违规词与极限词、图片授权记录、信息密度、可执行的东西、有没有没做过的第一人称实测。
+AI 腔、违规词与极限词、图片授权记录、信息密度、可执行的东西、有没有没做过的第一人称实测、
+人工特征代理检查（第 19 条，机器能数的部分；完整 10 维见 references/human-score.md）。
 
 用法：python qa.py 发布稿.md 公众号粘贴版.html
 
@@ -491,6 +492,48 @@ def main() -> None:
             warns.append("出现第一人称实测句：" + "、".join(measure_hits)
                          + f"，但 {cfg['evidence_file']} 里没有自测记录——没真跑过就改成资料口径"
                          "（如「文档里写着」「README 给的示例是」）")
+
+    # 15. 人味代理检查（第 19 条／references/human-score.md）：只测机器能数的部分——
+    #    句长与段落长度的变异系数、明显 AI 模板命中、AI 英文高频词。模板命中即 FAIL；
+    #    变异系数过低只 WARN（命令、表格段会拉低变异系数，须人结合打分表判断）。
+    #    完整 10 维仍须人按 human-score.md 逐项读原文打分，qa.py 不能代替。
+    import statistics
+    body_text = "\n".join(paras)
+    sents = [s.strip() for s in re.split(r"[。！？；.!?;\n]+", body_text) if s.strip()]
+    sent_lens = [len(s) for s in sents if len(s) >= 4]
+
+    def _cv(vals: list[int]) -> float:
+        if len(vals) < 3:
+            return 0.0
+        mean = sum(vals) / len(vals)
+        return (statistics.pstdev(vals) / mean) if mean else 0.0
+
+    sent_cv = _cv(sent_lens)
+    para_cv = _cv(lens)
+    if sent_cv >= 0.5 and para_cv >= 0.45:
+        passes.append(f"人味节奏：句长变异系数 {sent_cv:.2f}、段落变异系数 {para_cv:.2f}")
+    else:
+        warns.append(f"人味节奏偏平：句长变异系数 {sent_cv:.2f}（建议 ≥0.50）、"
+                     f"段落变异系数 {para_cv:.2f}（建议 ≥0.45）——拆一句短句、换几种段长")
+    not_but = sum(1 for s in sents if "不是" in s and "而是" in s)
+    seq = ("首先" in md_body and "其次" in md_body)
+    template_hits = []
+    if not_but > 1:
+        template_hits.append(f"“不是……而是”{not_but} 次（全篇≤1 次）")
+    if seq:
+        template_hits.append("“首先”＋“其次”同现（0 次）")
+    if template_hits:
+        fails.append("人味模板命中：" + "、".join(template_hits)
+                     + "（第 19 条 H6 硬门，整篇 FAIL）")
+    else:
+        passes.append(f"人味模板：同一句“不是……而是”{not_but} 次、无“首先＋其次”同现")
+    ai_en = ["delve", "crucial", "pivotal", "showcase", "landscape",
+             "tapestry", "underscore", "meticulous"]
+    ai_en_hits = sorted({w for w in ai_en
+                         if re.search(rf"\b{w}\b", tone_text, flags=re.I)})
+    if ai_en_hits:
+        fails.append("AI 英文高频词命中：" + "、".join(ai_en_hits)
+                     + "（第 19 条 H6，整篇 FAIL）")
 
     print("=" * 70)
     print(f"发布自检　{md_path.name} / {html_path.name}")

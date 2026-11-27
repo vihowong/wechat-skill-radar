@@ -77,6 +77,8 @@ description: 把 AI 与科技领域的热点、GitHub 热门项目与 Agent Skil
 
 - 不强调装没装、跑没跑，不写开篇没装没跑式声明，也不写我装了我跑了一遍。用户 2026-11-16 指定，同日两次纠正后定稿，长期口径。
 
+- 人工特征按第 19 条：人工特征分 ≥90 才交付，见 references/human-score.md。
+
 8. 结尾固定。
 
 - 结语、免责声明、平台引导，不加往期推荐，不加公众号名片。
@@ -135,7 +137,7 @@ description: 把 AI 与科技领域的热点、GitHub 热门项目与 Agent Skil
 
 13. 交付前必须 0 FAIL。
 
-- qa.py 的机器项全过，包括违规词、极限词、图片授权记录、章节编号、图文比，目视项按 references/qa-checklist.md 逐条看。
+- qa.py 的机器项全过，包括违规词、极限词、图片授权记录、章节编号、图文比，目视项按 references/qa-checklist.md 逐条看；人工特征分（第 19 条）≥90 才交付，<90 返工，不得披露后照常交付。
 
 14. 学对标账号学做法，不学它的词。
 
@@ -176,6 +178,17 @@ description: 把 AI 与科技领域的热点、GitHub 热门项目与 Agent Skil
 - 也要有反差感：反差感在文字撰写创作本身，不在数据上——立场长在期待与现实、官方说法与真实体验的反差里，靠句子和判断写出来，不是靠两个数字对照。
 
 - 不要温和科普和共识，只讲“是什么”的文章只能点赞，吵不起来。判断要收着写：立场具体到会有人反对，但不煽动、不人身攻击、不碰政治敏感；数字照样核来源和日期。用户 2026-11-18 指定，长期口径。
+
+19. 人工特征分 ≥90 才交付，没有疑似 AI、没有明显 AI 特征。
+
+- 这是硬规则，与第 13 条的 0 FAIL 同级。用户 2026-11-27 指定（用户明确“允许，同意更新”，本次指定更新）：X 贴文拿去 AI 检测工具测全部是 100% AI，公众号长文同样不能只靠“去 AI 腔”词表过关——只改节奏、只堆碎句、只加口头禅，检测仍是 AI。活人感必须可数：按 references/human-score.md 的 10 维打分，每维 10 分，≥90 分才交付；80–89 分返工最低分维，79 分以下推倒重写。
+- **诚实说明：外部检测工具是黑盒，换工具、换版本结果就不同，谁也保证不了它的数字；技能保证的是 10 维逐项过关、改完重测，而不是某个检测工具的读数。** 10 维过关，就是目前能做到的最硬的“像人”。
+- **明显 AI 特征 0 容忍（任一项即整篇 FAIL，不论总分）：** 同一句内“不是……而是……”全篇 ≤1 次且须纠正读者真误解；“首先……其次……最后……” 0 次；“综上所述／总而言之／众所周知／不难看出／值得注意的是／让我们” 0 次；三段排比全篇 ≤1 处；每节同一收尾句式 0 次；硬禁用词与 AI 英文高频词（delve、crucial、pivotal、showcase、landscape、tapestry、underscore、meticulous）0 簇。qa.py 第 15 节拦其中机器能数的部分，拦不住的靠人逐项读。
+- **疑似 AI 特征 2 处即 FAIL：** 弱信号单看都不致命，凑在一起就是 AI——破折号超频、慎用词超标、句式开头重复、段落长度整齐划一、连续三段字数接近、形容词堆叠、“其实／非常”扎堆、每节收尾方式相同。任两处同时出现即返工，不许“每处都没超标就放过”。
+- **人味标记须锚定具体事实：** 真实反应、矛盾心情、澄清式补充、口语重复、感叹旁白、自我修正、未说满、数字的毛边——每种标记都要锚定正文里已有的一个具体事实（一个数字、一个动作、一个看到的东西、一句官方原话或 issue 报错原文），写出锚点原文才计分；无锚点的情绪标签不计分。不许为凑标记编造经历：素材只取真实的阅读触点（翻 README、看文档、跑命令时卡住的点）、信念句（“我以前也以为……”）、具体的通用痛点情境；没跑过就不写跑过（第 2 条不变）。
+- **表演化禁令：** 标记不许堆在同一段（3 个以上挤在一处即表演，该维 0 分）；碎句全篇 ≤3 处／千字，每处须带一个新事实；口语标记全篇 3–6 处、种类 ≥3 种，不重复同一套路；“说白了”“讲真”这类口头禅不算人味，堆口头禅只会换一种腔调（writing-craft.md 第三节同向）。
+- **节奏必须不均匀（qa.py 实测）：** 句长变异系数 ≥0.5，段落长度变异系数 ≥0.45；最短段 ≤30 字至少 3 处；章节长度不均匀（最长章 ≥2×最短章）；连续三段字数接近 0 处。数字见 qa.py 输出，凭感觉估不算。
+- **自检程序：** 先跑 qa.py（含第 15 节人味代理检查）→ 再全文读出声，写一句第一感觉（第一人称：看懂还是看不懂、无聊还是想继续读、哪里卡住）→ 再按 human-score.md 逐维写原文证据打分。打分表写进当期归档，引用须与发布稿逐句对应。<90 分返工最低分维，版本递进，不得披露后照常交付。X 平台长文章同按本条与 human-score.md 打分，长文尺度见该文件。
 
 ## 工作流
 
@@ -230,10 +243,11 @@ description: 把 AI 与科技领域的热点、GitHub 热门项目与 Agent Skil
 - **结尾。** 三句话总结要点＋一个引发回复的问题＋行动号召（分享或立刻试一个技巧）。
 - **交付。** 打包成 zip（「日期＋文章名称」命名），中文版＋英文版＋素材/；不带公众号品牌字样，不加往期推荐，不加公众号名片。
 - **边界。** X 内容只用公开来源，不用用户记忆信息；不同步 GitHub，只本地归档。
+- **人工特征。** 同按第 19 条与 references/human-score.md 打分，人工特征分 ≥90 才交付；长文 10 维按长文尺度量（每千字至少一处具体摩擦细节，见 human-score.md）。
 
 ## 参考文件
 
-- references/topic-selection.md、references/sources.md、references/benchmark-guangguang-github.md、references/editorial-rules.md、references/writing-craft.md、references/readability.md、references/compliance.md、references/titles.md、references/wechat-layout.md、references/visual-recipes.md、references/qa-checklist.md、references/x-longform.md（X 平台长文章）。
+- references/topic-selection.md、references/sources.md、references/benchmark-guangguang-github.md、references/editorial-rules.md、references/writing-craft.md、references/readability.md、references/compliance.md、references/titles.md、references/wechat-layout.md、references/visual-recipes.md、references/qa-checklist.md、references/human-score.md（人工特征 90%+ 评分表）、references/x-longform.md（X 平台长文章）。
 
 - 可复制的模板在 examples 目录，出图用 make_pages_demo.py，稿件格式用 sample-project-manual.md、sample-selection-guide.md、sample-article.md。
 
